@@ -37,6 +37,12 @@ modes; under `Last`, `Drop` is what `Latched` was), and `polled_irq_lines` is
 
 ## Status
 
+**2026-12-02: huc6280-rust `4e6747d` merged (its reference repinned to huc6280-python
+`684ec86`, tool and document moves; no code change); `scripts/ladder.sh --faults` passes against
+it, the regenerated reference caches byte-identical to the old ([docs/status.md](docs/status.md)).
+No code of this fork changed, so no speed claim is made and none was measured.** The record
+before it:
+
 **2026-11-19: two changes kept; huc6280-rust's carrying of the reference's
 clean rewrite merged (the core gate and the seeded faults re-run against
 huc6280-python `6ce348e`, green; the board gate below is the run of
@@ -259,10 +265,10 @@ The reference's side of each rung never changes, so it is computed once and
 kept under `external/` (gitignored): `external/refcache` (rungs 1 and 4),
 `external/sst/reference-*` (rung 2), `external/dormann/reference.txt`
 (rung 3), `external/rung5/*.reference.txt` (rung 5). Delete a cache to
-recompute it from the reference.
+recompute it from the reference; after a repin, move a cache aside rather than delete it.
 
 What each needs, as for huc6280-rust: Rust 1.85 or newer; Python 3 (standard
-library) for the scripts; huc6280-python `6ce348e` in a venv
+library) for the scripts; huc6280-python `684ec86` (the clean rewrite `6ce348e`'s core) in a venv
 (`scripts/fetch_huc6280python.sh`; PyPy runs it several times faster:
 `PYTHON=/path/to/pypy3`); the SingleStepTests vectors
 (`scripts/fetch_vectors.sh`, 185 MB); Dormann's source
